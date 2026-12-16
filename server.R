@@ -101,8 +101,12 @@ shinyServer(function(input, output, session){
     if (is.null(inFile))
       return(NULL)
     
-    read.csv(inFile$datapath, header = input$header,
-             sep = input$sep, quote = input$quote)
+    data <- read.csv(inFile$datapath, header = input$header,
+                     sep = input$sep, quote = input$quote, check.names = FALSE)
+    headers <- names(data)
+    headers[headers == ""] <- "X"
+    names(data) <- make.unique(headers)
+    data
   })
   
   venneulerData <- reactive({
